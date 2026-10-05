@@ -1,0 +1,2 @@
+split,method,rmse_all,rmse_15,rmse_30,rmse_60,mae_60,clarke_A_60,any_f1,onset_sensitivity,onset_ppv,onset_f1,onset_auprc,onset_ppv_at_sens80
+test_llm,gpt-6-astra_cgm_ctx8_direct_effort-low,21.593,7.761,16.548,30.8,20.928,77.423,0.666,0.429,0.3,0.353,0.297,0.152

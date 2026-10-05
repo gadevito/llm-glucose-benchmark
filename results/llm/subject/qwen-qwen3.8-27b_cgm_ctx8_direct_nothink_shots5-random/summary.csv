@@ -1,0 +1,2 @@
+split,method,rmse_all,rmse_15,rmse_30,rmse_60,mae_60,clarke_A_60,any_f1,onset_sensitivity,onset_ppv,onset_f1,onset_auprc,onset_ppv_at_sens80
+test_llm,qwen-qwen3.8-27b_cgm_ctx8_direct_nothink_shots5-random,19.799,7.409,15.537,27.9,18.928,80.537,0.728,0.196,0.629,0.299,0.365,0.121

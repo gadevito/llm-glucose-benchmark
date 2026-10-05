@@ -1,0 +1,37 @@
+endpoint,method,reference,method_value,reference_value,diff,ci_low,ci_high,p,p_holm,verdict
+rmse_60,Damped trend,Persistence,45.7235,46.4112,-0.6877,-1.203,-0.1689,0.0112,0.036,better
+rmse_60,Ridge,Persistence,47.5758,46.4112,1.1646,0.1742,2.1086,0.0238,0.0476,worse
+rmse_60,GBM,Persistence,43.2953,46.4112,-3.1159,-3.8255,-2.4159,0.0002,0.0036,better
+rmse_60,k-NN (k=50),Persistence,43.2053,46.4112,-3.2059,-3.761,-2.6333,0.0002,0.0036,better
+rmse_60,GRU,Persistence,44.9736,46.4112,-1.4376,-2.2488,-0.6413,0.0008,0.004,better
+rmse_60,TimesFM 2.5 (24 h),Persistence,43.8291,46.4112,-2.5821,-3.1615,-2.0053,0.0002,0.0036,better
+rmse_60,Chronos-2 (24 h),Persistence,45.2557,46.4112,-1.1555,-1.7311,-0.5653,0.0004,0.0036,better
+rmse_60,Qwen3.5-0.8B FT 20k,Persistence,46.9004,46.4112,0.4892,-0.2709,1.1992,0.2042,0.2042,n.s.
+rmse_60,Qwen3.5-0.8B FT 20k +bias corr.,Persistence,45.4678,46.4112,-0.9434,-1.6763,-0.2391,0.009,0.036,better
+rmse_60,Qwen3.8-27B,Persistence,44.901,46.4112,-1.5102,-2.1,-0.9208,0.0002,0.0036,better
+rmse_60,Ridge (DiaTrend),Persistence,42.0138,46.4112,-4.3974,-5.1,-3.6484,0.0002,0.0036,better
+rmse_60,GBM (DiaTrend),Persistence,40.5838,46.4112,-5.8274,-6.5442,-5.049,0.0002,0.0036,better
+rmse_60,GRU (DiaTrend),Persistence,40.6998,46.4112,-5.7114,-6.465,-4.9019,0.0002,0.0036,better
+rmse_60,Qwen3.8-27B,GBM,44.901,43.2953,1.6058,1.1792,2.0282,0.0002,0.0036,worse
+rmse_60,Qwen3.8-27B,TimesFM 2.5 (24 h),44.901,43.8291,1.072,0.4416,1.6918,0.0006,0.0036,worse
+rmse_60,Qwen3.5-0.8B FT 20k +bias corr.,GBM,45.4678,43.2953,2.1725,1.7222,2.6102,0.0002,0.0036,worse
+rmse_60,GBM,GBM (DiaTrend),43.2953,40.5838,2.7114,2.1204,3.2595,0.0002,0.0036,worse
+rmse_60,Ridge,Ridge (DiaTrend),47.5758,42.0138,5.562,4.8406,6.2444,0.0002,0.0036,worse
+onset_auprc,Damped trend,Persistence,0.267,0.1836,0.0833,0.0428,0.1218,0.0002,0.0036,better
+onset_auprc,Ridge,Persistence,0.2393,0.1836,0.0557,0.002,0.1142,0.0414,0.2484,n.s.
+onset_auprc,GBM,Persistence,0.2511,0.1836,0.0675,0.0404,0.0932,0.0002,0.0036,better
+onset_auprc,k-NN (k=50),Persistence,0.256,0.1836,0.0723,0.0396,0.1064,0.0002,0.0036,better
+onset_auprc,GRU,Persistence,0.2319,0.1836,0.0482,0.0094,0.0903,0.016,0.1404,n.s.
+onset_auprc,TimesFM 2.5 (24 h),Persistence,0.2293,0.1836,0.0457,0.0092,0.0808,0.0156,0.1404,n.s.
+onset_auprc,Chronos-2 (24 h),Persistence,0.2233,0.1836,0.0396,0.0077,0.0715,0.016,0.1404,n.s.
+onset_auprc,Qwen3.5-0.8B FT 20k,Persistence,0.2406,0.1836,0.057,0.0145,0.0983,0.0092,0.092,n.s.
+onset_auprc,Qwen3.5-0.8B FT 20k +bias corr.,Persistence,0.2467,0.1836,0.0631,0.026,0.1,0.0012,0.0132,better
+onset_auprc,Qwen3.8-27B,Persistence,0.2638,0.1836,0.0802,0.0522,0.1078,0.0002,0.0036,better
+onset_auprc,Ridge (DiaTrend),Persistence,0.2718,0.1836,0.0882,0.0529,0.1216,0.0002,0.0036,better
+onset_auprc,GBM (DiaTrend),Persistence,0.2635,0.1836,0.0799,0.0512,0.1085,0.0002,0.0036,better
+onset_auprc,GRU (DiaTrend),Persistence,0.2635,0.1836,0.0799,0.0527,0.1071,0.0002,0.0036,better
+onset_auprc,Qwen3.8-27B,GBM,0.2638,0.2511,0.0127,-0.0131,0.0393,0.361,0.9485,n.s.
+onset_auprc,Qwen3.8-27B,TimesFM 2.5 (24 h),0.2638,0.2293,0.0345,-0.0007,0.0715,0.054,0.27,n.s.
+onset_auprc,Qwen3.5-0.8B FT 20k +bias corr.,GBM,0.2467,0.2511,-0.0044,-0.0315,0.0209,0.7791,0.9485,n.s.
+onset_auprc,GBM,GBM (DiaTrend),0.2511,0.2635,-0.0124,-0.0357,0.0109,0.3162,0.9485,n.s.
+onset_auprc,Ridge,Ridge (DiaTrend),0.2393,0.2718,-0.0325,-0.0684,0.0089,0.1264,0.5055,n.s.

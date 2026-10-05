@@ -1,0 +1,33 @@
+# Exact models used in the paper (Hugging Face repository and commit of the downloaded snapshot).
+# Revisions were read from the local Hugging Face caches (refs/main) on 5 October 2026.
+
+llms:
+  serving: vLLM 0.28.0 on NVIDIA DGX Spark (GB10, 128 GB unified memory), greedy decoding, 32 concurrent requests
+  models:
+    - {id: Qwen/Qwen3.5-0.8B, revision: 2fc06364715b967f1860aea9cf38778875588b17}
+    - {id: Qwen/Qwen3.5-2B, revision: 15852e8c16360a2fea060d615a32b45270f8a8fc}
+    - {id: Qwen/Qwen3.5-4B, revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a}
+    - {id: Qwen/Qwen3.5-9B, revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a}
+    - {id: Qwen/Qwen3.8-27B, revision: 1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0}
+    - {id: google/gemma-4-E2B-it, revision: 3e22461f65e89153144f8adb70e3b8c2cc9845a7}
+    - {id: google/gemma-4-E4B-it, revision: ee0ef6023621cff504d758262d4e04895a5af4a2}
+    - {id: ibm-granite/granite-4.2-3b, revision: e459acceac81e5fe67c07d9cfc72329a332e7eb1}
+    - {id: allenai/Olmo-3-7B-Instruct, revision: 6e5971d9eba42665f5bd5a0fcf047f299ce1dccc}
+    - {id: openai/gpt-oss-20b, revision: 6cee5e81ee83917806bbde320786a8fb61efebee}
+    - {id: openai/gpt-oss-120b, revision: b5c939de8f754692c1647ca79fbf85e8c1e70f8a}
+
+frontier:
+  - {id: gpt-6-astra, access: OpenAI Batch API, reasoning_effort: low}
+
+fine_tuned:
+  # LoRA adapters merged into these base models (spark/train_lora.py; hyperparameters in spark/README.md)
+  - {name: qwen3.5-0.8b-ft5k, base: Qwen/Qwen3.5-0.8B, train_windows: 5000, seeds: [0, 1, 2], learning_rates: [2.0e-4, 1.0e-4]}
+  - {name: qwen3.5-0.8b-ft20k, base: Qwen/Qwen3.5-0.8B, train_windows: 20000, seeds: [0], learning_rates: [2.0e-4]}
+  - {name: qwen3.5-2b-ft5k, base: Qwen/Qwen3.5-2B, train_windows: 5000, seeds: [0], learning_rates: [2.0e-4]}
+
+time_series_foundation_models:
+  runtime: Apple M3 Max (96 GB), chronos-forecasting and timesfm packages
+  models:
+    - {id: google/timesfm-2.5-200m-pytorch, revision: 1d952420fba87f3c6dee4f240de0f1a0fbc790e3}
+    - {id: amazon/chronos-bolt-base, revision: 5d9f166d69f47aef3401367a7b842e78fe97b121}
+    - {id: amazon/chronos-2, revision: 29ec3766d36d6f73f0696f85560a422f50e8498c}

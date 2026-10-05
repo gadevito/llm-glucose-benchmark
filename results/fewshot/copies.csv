@@ -1,0 +1,4 @@
+method,copy_rate,copied_example_1,copied_example_2,copied_example_3,copied_example_4,copied_example_5
+Qwen3.5-0.8B 5-shot,0.28804762631659286,685.0,239.0,236.0,253.0,505.0
+Qwen3.8-27B 5-shot,0.13600976950083957,54.0,90.0,157.0,216.0,422.0
+Qwen3.8-27B 5 own shots,0.008395664784002442,4.0,11.0,6.0,30.0,35.0

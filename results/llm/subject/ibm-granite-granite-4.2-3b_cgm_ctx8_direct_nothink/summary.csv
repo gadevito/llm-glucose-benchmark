@@ -1,0 +1,2 @@
+split,method,rmse_all,rmse_15,rmse_30,rmse_60,mae_60,clarke_A_60,any_f1,onset_sensitivity,onset_ppv,onset_f1,onset_auprc,onset_ppv_at_sens80
+test_llm,ibm-granite-granite-4.2-3b_cgm_ctx8_direct_nothink,35.08,28.868,33.079,40.376,26.46,69.638,0.566,0.08,0.31,0.128,0.104,0.048

@@ -1,0 +1,2 @@
+,split,rmse_30,mae_30,mape_30,rmse_60,mae_60,mape_60
+gpt-6-astra_cgm_ctx8_direct_effort-low,test_llm,16.8 ± 3.8,11.7 ± 2.8,8.2 ± 2.0,31.0 ± 7.0,21.6 ± 5.1,14.7 ± 3.5

@@ -1,0 +1,10 @@
+{
+  "windows": 500,
+  "subjects": 23,
+  "cut_at_limit": 118,
+  "cut_rate_trend_above_1": 0.5121951219512195,
+  "cut_rate_trend_below_1": 0.2113289760348584,
+  "mean_completion_tokens": 4845.164,
+  "median_completion_tokens": 4554.5,
+  "median_latency_s": 3109.2619999999997
+}

@@ -1,0 +1,9 @@
+method,clarke_A_30,clarke_A_60
+Persistence,90.9,75.8
+Ridge,95.3,81.4
+GBM,95.3,81.5
+TimesFM 2.5,94.6,81.4
+Qwen3.8-27B,93.3,80.4
+GPT-6-astra,92.6,77.4
+Qwen3.5-0.8B FT 20k,95.1,82.3
+Qwen3.5-2B FT 5k,94.9,81.8

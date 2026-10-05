@@ -1,0 +1,13 @@
+endpoint,method,reference,method_value,reference_value,diff,ci_low,ci_high,p,p_holm,verdict
+rmse_60,Qwen3.8-27B +events,Qwen3.8-27B,27.8891,28.3885,-0.4994,-1.4423,0.3387,0.2752,0.2752,n.s.
+rmse_60,Ridge +events,Ridge,25.205,25.5877,-0.3827,-0.7932,-0.0257,0.0342,0.0684,n.s.
+rmse_60,GBM +events,GBM,24.2732,24.8328,-0.5596,-1.0604,-0.1544,0.0028,0.0084,better
+rmse_60,Qwen3.8-27B +events,Persistence,27.8891,30.8466,-2.9576,-4.0772,-1.708,0.0002,0.0012,better
+rmse_60,Qwen3.8-27B +events,Ridge +events,27.8891,25.205,2.6841,1.7133,3.6879,0.0002,0.0012,worse
+rmse_60,Qwen3.8-27B +events,GBM +events,27.8891,24.2732,3.6159,2.5907,4.7183,0.0002,0.0012,worse
+onset_auprc,Qwen3.8-27B +events,Qwen3.8-27B,0.3546,0.3634,-0.0089,-0.0443,0.0311,0.7519,0.8063,n.s.
+onset_auprc,Ridge +events,Ridge,0.4652,0.4444,0.0208,-0.0048,0.0498,0.164,0.492,n.s.
+onset_auprc,GBM +events,GBM,0.4096,0.4035,0.0062,-0.0069,0.0249,0.4032,0.8063,n.s.
+onset_auprc,Qwen3.8-27B +events,Persistence,0.3546,0.2574,0.0972,0.0494,0.1488,0.001,0.006,better
+onset_auprc,Qwen3.8-27B +events,Ridge +events,0.3546,0.4652,-0.1106,-0.1561,-0.0614,0.0018,0.009,worse
+onset_auprc,Qwen3.8-27B +events,GBM +events,0.3546,0.4096,-0.0551,-0.0874,-0.0207,0.0074,0.0296,worse

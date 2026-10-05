@@ -1,0 +1,25 @@
+{
+  "model": "qwen3.5-0.8b-ft5k-temporal",
+  "base_url": "http://spark-host:8000/v1",
+  "variant": "cgm",
+  "answer": "direct",
+  "context": 8,
+  "protocol": "temporal",
+  "split": "test_llm",
+  "rep": 0,
+  "n_windows": 6353,
+  "limit": null,
+  "temperature": 0.0,
+  "max_tokens": 1024,
+  "extra_body": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "parse_failures": 0,
+  "parse_failure_rate": 0.0,
+  "errors": 0,
+  "truncated": 0,
+  "median_latency_s": 0.803,
+  "median_completion_tokens": 37.0
+}

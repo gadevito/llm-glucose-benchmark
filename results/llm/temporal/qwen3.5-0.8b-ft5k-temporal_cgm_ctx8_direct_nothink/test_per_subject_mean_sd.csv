@@ -1,0 +1,2 @@
+,split,rmse_30,mae_30,mape_30,rmse_60,mae_60,mape_60
+qwen3.5-0.8b-ft5k-temporal_cgm_ctx8_direct_nothink,test_llm,12.7 ± 3.6,9.0 ± 2.5,6.9 ± 1.9,23.8 ± 7.1,16.6 ± 5.0,12.2 ± 3.1

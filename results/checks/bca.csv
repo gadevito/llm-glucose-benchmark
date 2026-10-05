@@ -1,0 +1,7 @@
+method,reference,diff,pct_low,pct_high,bca_low,bca_high
+Qwen3.8-27B,Persistence,-2.458,-3.048,-1.717,-3.076,-1.776
+GPT-6-astra,Persistence,-0.047,-0.774,0.882,-0.825,0.8
+Qwen3.8-27B,Ridge,2.801,1.932,3.747,2.001,3.847
+Qwen3.5-0.8B FT 20k,Ridge (20k),1.448,0.647,2.093,0.704,2.137
+Qwen3.5-0.8B FT 5k,Ridge (5k),2.274,1.377,3.065,1.496,3.17
+Qwen3.5-0.8B FT 20k,Persistence,-3.788,-4.921,-2.704,-4.962,-2.722

@@ -1,0 +1,2 @@
+,split,rmse_30,mae_30,mape_30,rmse_60,mae_60,mape_60
+google-gemma-4-e2b-it_cgm_ctx8_direct,test_llm,22.6 ± 6.1,15.6 ± 4.3,10.5 ± 3.0,38.8 ± 10.8,26.8 ± 7.7,18.0 ± 5.0

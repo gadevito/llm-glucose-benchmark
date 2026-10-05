@@ -1,0 +1,2 @@
+,split,rmse_30,mae_30,mape_30,rmse_60,mae_60,mape_60
+qwen3.5-0.8b-ft5k-s1_cgm_ctx8_direct_nothink,test_llm,14.5 ± 3.1,10.1 ± 2.2,7.1 ± 1.6,27.8 ± 6.4,18.9 ± 4.4,12.6 ± 2.7

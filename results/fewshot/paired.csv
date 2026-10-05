@@ -1,0 +1,43 @@
+endpoint,method,reference,method_value,reference_value,diff,ci_low,ci_high,p,p_holm,verdict
+rmse_60,Qwen3.5-0.8B 5-shot,Qwen3.5-0.8B,34.3786,39.209,-4.8304,-6.3285,-3.186,0.0002,0.0042,better
+rmse_60,Qwen3.5-0.8B 5-shot,Persistence,34.3786,30.8466,3.532,2.4858,4.3464,0.0002,0.0042,worse
+rmse_60,Qwen3.5-0.8B 5-shot,k-NN (k=5),34.3786,28.5175,5.861,4.6408,6.9798,0.0002,0.0042,worse
+rmse_60,Qwen3.5-0.8B 5-shot,Qwen3.5-0.8B FT 5k,34.3786,27.8574,6.5212,5.3233,7.5311,0.0002,0.0042,worse
+rmse_60,Qwen3.5-0.8B 5-shot,Qwen3.5-0.8B FT 20k,34.3786,27.0584,7.3202,6.0846,8.4511,0.0002,0.0042,worse
+rmse_60,Qwen3.8-27B 5-shot,Qwen3.8-27B,28.7475,28.3885,0.359,-0.2877,0.9725,0.3032,0.6063,n.s.
+rmse_60,Qwen3.8-27B 5-shot,Persistence,28.7475,30.8466,-2.0992,-2.8664,-1.2745,0.0002,0.0042,better
+rmse_60,Qwen3.8-27B 5-shot,k-NN (k=5),28.7475,28.5175,0.2299,-0.3265,0.6547,0.3526,0.6063,n.s.
+rmse_60,Qwen3.8-27B 5-shot,k-NN (k=50),28.7475,26.8941,1.8534,1.4084,2.2094,0.0002,0.0042,worse
+rmse_60,Qwen3.8-27B 5-shot,Ridge,28.7475,25.5877,3.1598,2.522,3.7518,0.0002,0.0042,worse
+rmse_60,Qwen3.8-27B 5-shot,Qwen3.5-0.8B FT 20k,28.7475,27.0584,1.689,1.155,2.3227,0.0002,0.0042,worse
+rmse_60,Qwen3.8-27B 5 random shots,Qwen3.8-27B,27.8998,28.3885,-0.4888,-0.8358,-0.1813,0.0018,0.009,better
+rmse_60,Qwen3.8-27B 5-shot,Qwen3.8-27B 5 random shots,28.7475,27.8998,0.8477,0.3872,1.2856,0.0004,0.0042,worse
+rmse_60,Qwen3.8-27B 5 own shots,Qwen3.8-27B,27.7839,28.3885,-0.6046,-1.2599,0.0824,0.0848,0.3392,n.s.
+rmse_60,Qwen3.8-27B 5 own shots,own-history k-NN (k=5),27.7839,30.12,-2.3361,-3.1206,-1.6529,0.0002,0.0042,better
+rmse_60,Qwen3.8-27B 5 own shots,Qwen3.8-27B 5-shot,27.7839,28.7475,-0.9636,-1.3712,-0.4254,0.0014,0.0084,better
+rmse_60,Qwen3.8-27B 5 own shots,Persistence,27.7839,30.8466,-3.0627,-3.9458,-2.0436,0.0002,0.0042,better
+rmse_60,Qwen3.8-27B 5 own shots,Ridge,27.7839,25.5877,2.1962,1.6106,2.8022,0.0002,0.0042,worse
+rmse_60,k-NN (k=5),Persistence,28.5175,30.8466,-2.3291,-3.3227,-1.2047,0.0002,0.0042,better
+rmse_60,k-NN (k=50),Ridge,26.8941,25.5877,1.3064,0.8772,1.7578,0.0002,0.0042,worse
+rmse_60,own-history k-NN (k=5),Persistence,30.12,30.8466,-0.7266,-1.6857,0.3706,0.1856,0.5567,n.s.
+onset_auprc,Qwen3.5-0.8B 5-shot,Qwen3.5-0.8B,0.1039,0.0557,0.0482,-0.0026,0.1065,0.0592,0.5327,n.s.
+onset_auprc,Qwen3.5-0.8B 5-shot,Persistence,0.1039,0.2574,-0.1535,-0.2293,-0.0493,0.0006,0.0096,worse
+onset_auprc,Qwen3.5-0.8B 5-shot,k-NN (k=5),0.1039,0.2854,-0.1815,-0.2837,-0.0797,0.0002,0.0042,worse
+onset_auprc,Qwen3.5-0.8B 5-shot,Qwen3.5-0.8B FT 5k,0.1039,0.3581,-0.2542,-0.3558,-0.1278,0.0002,0.0042,worse
+onset_auprc,Qwen3.5-0.8B 5-shot,Qwen3.5-0.8B FT 20k,0.1039,0.3514,-0.2475,-0.3724,-0.1077,0.0002,0.0042,worse
+onset_auprc,Qwen3.8-27B 5-shot,Qwen3.8-27B,0.2712,0.3634,-0.0923,-0.1376,-0.029,0.007,0.098,n.s.
+onset_auprc,Qwen3.8-27B 5-shot,Persistence,0.2712,0.2574,0.0138,-0.0307,0.0708,0.4834,1.0,n.s.
+onset_auprc,Qwen3.8-27B 5-shot,k-NN (k=5),0.2712,0.2854,-0.0143,-0.0789,0.0289,0.5191,1.0,n.s.
+onset_auprc,Qwen3.8-27B 5-shot,k-NN (k=50),0.2712,0.3375,-0.0663,-0.1299,-0.0065,0.024,0.264,n.s.
+onset_auprc,Qwen3.8-27B 5-shot,Ridge,0.2712,0.4444,-0.1732,-0.2071,-0.1239,0.0002,0.0042,worse
+onset_auprc,Qwen3.8-27B 5-shot,Qwen3.5-0.8B FT 20k,0.2712,0.3514,-0.0803,-0.1415,-0.0167,0.0118,0.1534,n.s.
+onset_auprc,Qwen3.8-27B 5 random shots,Qwen3.8-27B,0.3655,0.3634,0.002,-0.0302,0.038,0.9037,1.0,n.s.
+onset_auprc,Qwen3.8-27B 5-shot,Qwen3.8-27B 5 random shots,0.2712,0.3655,-0.0943,-0.1307,-0.0396,0.0016,0.024,worse
+onset_auprc,Qwen3.8-27B 5 own shots,Qwen3.8-27B,0.3107,0.3634,-0.0528,-0.1009,0.0218,0.132,0.7919,n.s.
+onset_auprc,Qwen3.8-27B 5 own shots,own-history k-NN (k=5),0.3107,0.2639,0.0468,-0.0326,0.1115,0.1822,0.9109,n.s.
+onset_auprc,Qwen3.8-27B 5 own shots,Qwen3.8-27B 5-shot,0.3107,0.2712,0.0395,-0.0037,0.0815,0.08,0.6399,n.s.
+onset_auprc,Qwen3.8-27B 5 own shots,Persistence,0.3107,0.2574,0.0533,0.0003,0.1119,0.048,0.48,n.s.
+onset_auprc,Qwen3.8-27B 5 own shots,Ridge,0.3107,0.4444,-0.1337,-0.1772,-0.0814,0.0004,0.0068,worse
+onset_auprc,k-NN (k=5),Persistence,0.2854,0.2574,0.0281,-0.0037,0.0939,0.082,0.6399,n.s.
+onset_auprc,k-NN (k=50),Ridge,0.3375,0.4444,-0.1069,-0.1772,-0.023,0.0122,0.1534,n.s.
+onset_auprc,own-history k-NN (k=5),Persistence,0.2639,0.2574,0.0066,-0.0818,0.1139,0.8573,1.0,n.s.

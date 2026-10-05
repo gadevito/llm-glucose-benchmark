@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+# Derived data: rebuild with `uv run python -m llmdia.build_dataset`
+data/
+results/**/predictions/
+# Raw LLM responses (large; kept locally) and pilot runs
+results/llm/cache/
+results/llm/**/*_pilot*/
+logs/
+results/llm/batches/*_requests.jsonl
+
+# Paper sources (kept outside the repository)
+paper/

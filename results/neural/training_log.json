@@ -1,0 +1,62 @@
+{
+  "subject_seed0": {
+    "epochs": 27,
+    "best_val_mse": 0.10338642448186874,
+    "n_params": 38660
+  },
+  "subject_seed1": {
+    "epochs": 26,
+    "best_val_mse": 0.10385093092918396,
+    "n_params": 38660
+  },
+  "subject_seed2": {
+    "epochs": 17,
+    "best_val_mse": 0.10448566824197769,
+    "n_params": 38660
+  },
+  "temporal_seed0": {
+    "epochs": 27,
+    "best_val_mse": 0.10524281114339828,
+    "n_params": 38660
+  },
+  "temporal_seed1": {
+    "epochs": 26,
+    "best_val_mse": 0.10570381581783295,
+    "n_params": 38660
+  },
+  "temporal_seed2": {
+    "epochs": 25,
+    "best_val_mse": 0.10575009137392044,
+    "n_params": 38660
+  },
+  "diatrend_fold0_seed0": {
+    "epochs": 18,
+    "best_val_mse": 0.3179819583892822,
+    "n_params": 38660
+  },
+  "diatrend_fold0_seed1": {
+    "epochs": 9,
+    "best_val_mse": 0.3225398361682892,
+    "n_params": 38660
+  },
+  "diatrend_fold0_seed2": {
+    "epochs": 19,
+    "best_val_mse": 0.3189624845981598,
+    "n_params": 38660
+  },
+  "diatrend_fold1_seed0": {
+    "epochs": 11,
+    "best_val_mse": 0.39305850863456726,
+    "n_params": 38660
+  },
+  "diatrend_fold1_seed1": {
+    "epochs": 10,
+    "best_val_mse": 0.3929758071899414,
+    "n_params": 38660
+  },
+  "diatrend_fold1_seed2": {
+    "epochs": 20,
+    "best_val_mse": 0.39076411724090576,
+    "n_params": 38660
+  }
+}

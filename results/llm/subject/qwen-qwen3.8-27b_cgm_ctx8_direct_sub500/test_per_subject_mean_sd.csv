@@ -1,0 +1,2 @@
+,split,rmse_30,mae_30,mape_30,rmse_60,mae_60,mape_60
+qwen-qwen3.8-27b_cgm_ctx8_direct_sub500,test_llm,15.5 ± 5.9,11.2 ± 4.0,7.8 ± 2.9,27.6 ± 9.1,20.2 ± 6.4,14.0 ± 5.2

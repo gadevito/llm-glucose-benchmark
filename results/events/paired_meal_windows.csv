@@ -1,0 +1,7 @@
+windows,n,method,reference,method_value,reference_value,diff,ci_low,ci_high,p,p_holm
+meal in last 2 h,1736,Qwen3.8-27B +events,Qwen3.8-27B,37.3421,38.9854,-1.6432,-4.2663,0.6482,0.1774,0.1774
+meal in last 2 h,1736,Ridge +events,Ridge,33.1012,34.1336,-1.0324,-1.8988,-0.1932,0.0162,0.0486
+meal in last 2 h,1736,GBM +events,GBM,31.8038,32.9178,-1.1141,-2.5022,0.1217,0.086,0.172
+meal in last 2 h,1736,Qwen3.8-27B +events,Persistence,37.3421,41.4674,-4.1252,-6.5075,-1.7285,0.0002,0.0012
+meal in last 2 h,1736,Qwen3.8-27B +events,Ridge +events,37.3421,33.1012,4.241,2.3124,6.0455,0.0002,0.0012
+meal in last 2 h,1736,Qwen3.8-27B +events,GBM +events,37.3421,31.8038,5.5384,3.3853,7.6739,0.0002,0.0012

@@ -1,0 +1,22 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "base_url": "http://spark-host:8000/v1",
+  "variant": "cgm",
+  "context": 8,
+  "protocol": "subject",
+  "split": "test_llm",
+  "rep": 0,
+  "n_windows": 6551,
+  "limit": null,
+  "temperature": 0.0,
+  "max_tokens": 1024,
+  "extra_body": {
+    "reasoning_effort": "low"
+  },
+  "parse_failures": 244,
+  "parse_failure_rate": 0.037246221950847196,
+  "errors": 0,
+  "truncated": 227,
+  "median_latency_s": 9.542,
+  "median_completion_tokens": 177.0
+}

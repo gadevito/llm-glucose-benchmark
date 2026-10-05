@@ -1,0 +1,129 @@
+"""Sensitivity checks requested in review (subject protocol). Results in results/checks/.
+
+1. LLM test set vs full test set: same RMSE for the methods that have both.
+2. Phase of the hourly subsample: RMSE over the 4 possible phases, and with a random phase per recording.
+3. Unparseable answers per LLM run (they fall back to persistence).
+4. Clarke zone A at 30 and 60 min.
+5. Shape of the fine-tuned models' bias: by horizon and by glucose level (is a constant shift adequate?).
+6. Percentile vs BCa intervals for the main paired differences (23 subject clusters).
+
+    uv run python -m llmdia.checks
+"""
+
+from __future__ import annotations
+
+import json
+
+import numpy as np
+import pandas as pd
+
+from llmdia.compare import LLM, METHODS, RESULTS, load_pred
+from llmdia.experiment import load_windows, protocol_sets
+from llmdia.metrics import clarke_zones
+
+FULL = {"Persistence": "baselines/subject/predictions/persistence_test.parquet",
+        "Ridge": "baselines/subject/predictions/ridge_test.parquet",
+        "GBM": "baselines/subject/predictions/gbm_test.parquet",
+        "TimesFM 2.5": "foundation/subject/predictions/timesfm25_ctx96_test.parquet"}
+MAIN_PAIRS = [("Qwen3.8-27B", "Persistence"), ("GPT-6-astra", "Persistence"), ("Qwen3.8-27B", "Ridge"),
+              ("Qwen3.5-0.8B FT 20k", "Ridge (20k)"), ("Qwen3.5-0.8B FT 5k", "Ridge (5k)"),
+              ("Qwen3.5-0.8B FT 20k", "Persistence")]
+
+
+def rmse60(w: pd.DataFrame, p: np.ndarray) -> float:
+    return float(np.sqrt(np.mean((p[:, -1] - w["y_4"].to_numpy()) ** 2)))
+
+
+def bca_diff(w: pd.DataFrame, a: np.ndarray, b: np.ndarray, n_boot: int = 10_000, seed: int = 0) -> dict:
+    """Percentile and BCa 95% intervals of RMSE60(a) - RMSE60(b), resampling subjects."""
+    from scipy.stats import norm
+
+    y = w["y_4"].to_numpy()
+    codes, keys = pd.factorize(w["subject_id"])
+    n = np.bincount(codes)
+    sa, sb = (np.bincount(codes, (p[:, -1] - y) ** 2) for p in (a, b))
+
+    def stat(wt):
+        return np.sqrt(wt @ sa / (wt @ n)) - np.sqrt(wt @ sb / (wt @ n))
+
+    rng = np.random.default_rng(seed)
+    wt = np.stack([np.bincount(rng.integers(0, len(keys), len(keys)), minlength=len(keys)) for _ in range(n_boot)])
+    boot, theta = stat(wt), float(stat(np.ones(len(keys))))
+    jack = np.array([stat(np.where(np.arange(len(keys)) == i, 0, 1)) for i in range(len(keys))])
+    z0 = norm.ppf(np.mean(boot < theta))
+    acc = np.sum((jack.mean() - jack) ** 3) / (6 * np.sum((jack.mean() - jack) ** 2) ** 1.5)
+    q = [norm.cdf(z0 + (z0 + z) / (1 - acc * (z0 + z))) for z in norm.ppf([0.025, 0.975])]
+    return {"diff": theta, "pct_low": np.quantile(boot, 0.025), "pct_high": np.quantile(boot, 0.975),
+            "bca_low": np.quantile(boot, q[0]), "bca_high": np.quantile(boot, q[1])}
+
+
+def main() -> None:
+    sets = protocol_sets(load_windows(), "subject")
+    test, sub = sets["test"], sets["test_llm"]
+    out = RESULTS / "checks"
+    out.mkdir(exist_ok=True)
+
+    # 1-2. Subset vs full test, and phases of the systematic sample.
+    ordered = test.sort_values(["recording_id", "t_last"])
+    pos = ordered.groupby("recording_id").cumcount()
+    rng = np.random.default_rng(0)
+    rand_phase = ordered["recording_id"].map({r: rng.integers(4) for r in ordered["recording_id"].unique()})
+    rows = []
+    for m, path in FULL.items():
+        p = load_pred(path, test.index)
+        row = {"method": m, "full_test": rmse60(test, p), "llm_test_set": rmse60(sub, load_pred(METHODS[m], sub.index))}
+        for phase in range(4):
+            idx = ordered.index[(pos % 4 == phase).to_numpy()]
+            row[f"phase_{phase}"] = rmse60(test.loc[idx], p[test.index.get_indexer(idx)])
+        idx = ordered.index[(pos % 4 == rand_phase).to_numpy()]
+        row["random_phase"] = rmse60(test.loc[idx], p[test.index.get_indexer(idx)])
+        rows.append(row)
+    subset = pd.DataFrame(rows).round(2)
+    subset.to_csv(out / "subset_and_phase.csv", index=False)
+
+    # 3. Unparseable answers.
+    fails = []
+    for d in sorted(LLM.glob("*")):
+        info = d / "run_info.json"
+        if info.exists() and "_pilot" not in d.name:
+            r = json.loads(info.read_text())
+            fails.append({"run": d.name, "windows": r.get("n_windows"), "unparseable": r.get("parse_failures"),
+                          "rate": r.get("parse_failure_rate"), "truncated": r.get("truncated")})
+    fails = pd.DataFrame(fails)
+    fails.to_csv(out / "unparseable.csv", index=False)
+
+    # 4. Clarke A at 30 and 60 min, 5. bias shape.
+    clarke, bias = [], []
+    for m in ("Persistence", "Ridge", "GBM", "TimesFM 2.5", "Qwen3.8-27B", "GPT-6-astra", "Qwen3.5-0.8B FT 20k",
+              "Qwen3.5-2B FT 5k"):
+        p = load_pred(METHODS[m], sub.index)
+        clarke.append({"method": m, **{f"clarke_A_{15 * h}": float(np.mean(clarke_zones(sub[f"y_{h}"], p[:, h - 1]) == "A")) * 100
+                                      for h in (2, 4)}})
+    for m in ("Ridge (20k)", "Qwen3.5-0.8B FT 20k", "Qwen3.5-0.8B FT 5k", "Qwen3.5-2B FT 5k"):
+        p = load_pred(METHODS[m], sub.index)
+        err = p - sub[[f"y_{h}" for h in range(1, 5)]].to_numpy()
+        level = pd.cut(sub["x_7"], [0, 70, 120, 180, 250, np.inf], right=False)
+        row = {"method": m, **{f"bias_{15 * h}": float(err[:, h - 1].mean()) for h in range(1, 5)}}
+        row |= {f"bias_60_last_{k}": float(v) for k, v in pd.Series(err[:, -1]).groupby(level.to_numpy(), observed=True).mean().items()}
+        slope = np.polyfit(sub["y_4"].to_numpy(), err[:, -1], 1)[0]
+        row["bias_60_slope_per_mgdl"] = float(slope)
+        bias.append(row)
+    pd.DataFrame(clarke).round(1).to_csv(out / "clarke.csv", index=False)
+    bias = pd.DataFrame(bias)
+    bias.round(3).to_csv(out / "bias_shape.csv", index=False)
+
+    # 6. BCa vs percentile.
+    bca = pd.DataFrame([{"method": a, "reference": b,
+                         **bca_diff(sub, load_pred(METHODS[a], sub.index), load_pred(METHODS[b], sub.index))}
+                        for a, b in MAIN_PAIRS]).round(3)
+    bca.to_csv(out / "bca.csv", index=False)
+
+    with pd.option_context("display.width", 250, "display.max_columns", 30):
+        for title, t in (("Subset vs full test, phases (RMSE 60)", subset), ("Unparseable answers", fails),
+                         ("Clarke A (%)", pd.DataFrame(clarke).round(1)), ("Bias shape (mg/dL)", bias.round(2)),
+                         ("Percentile vs BCa intervals", bca)):
+            print(f"=== {title} ===\n{t.to_string(index=False)}\n")
+
+
+if __name__ == "__main__":
+    main()

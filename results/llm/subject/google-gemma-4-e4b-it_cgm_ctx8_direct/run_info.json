@@ -1,0 +1,23 @@
+{
+  "model": "google/gemma-4-E4B-it",
+  "base_url": "http://spark-host:8000/v1",
+  "variant": "cgm",
+  "answer": "direct",
+  "context": 8,
+  "protocol": "subject",
+  "split": "test_llm",
+  "rep": 0,
+  "n_windows": 6551,
+  "limit": null,
+  "temperature": 0.0,
+  "max_tokens": 1024,
+  "extra_body": {},
+  "retry_max_tokens": null,
+  "retried": 0,
+  "parse_failures": 0,
+  "parse_failure_rate": 0.0,
+  "errors": 0,
+  "truncated": 0,
+  "median_latency_s": 2.309,
+  "median_completion_tokens": 37.0
+}

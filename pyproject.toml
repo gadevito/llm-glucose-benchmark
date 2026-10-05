@@ -1,0 +1,38 @@
+[project]
+name = "llmdia"
+version = "0.1.0"
+description = "LLM-based CGM glucose forecasting and hypoglycaemia prediction on the Shanghai datasets"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.3",
+    "openpyxl>=3.1.5",
+    "pandas>=3.0.6",
+    "pyarrow>=25.0.1",
+    "scikit-learn>=1.9.1",
+    "xlrd>=2.0.2",
+]
+
+[project.optional-dependencies]
+tsfm = [
+    "chronos-forecasting>=2.3.2",
+    "timesfm>=3.0.2",
+    "torch>=2.14.1",
+]
+llm = [
+    "openai>=3.24.0",
+    "tiktoken>=0.14.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.18,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.16.10",
+]
+
+[tool.ruff]
+line-length = 110

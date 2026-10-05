@@ -1,0 +1,2 @@
+,split,rmse_30,mae_30,mape_30,rmse_60,mae_60,mape_60
+openai-gpt-oss-20b_cgm_ctx8_effort-low,test_llm,20.9 ± 5.3,14.2 ± 3.5,10.0 ± 2.7,39.5 ± 10.2,27.1 ± 6.9,18.7 ± 5.1

@@ -1,0 +1,2 @@
+split,method,rmse_all,rmse_15,rmse_30,rmse_60,mae_60,clarke_A_60,any_f1,onset_sensitivity,onset_ppv,onset_f1,onset_auprc,onset_ppv_at_sens80
+test_llm,google-gemma-4-e2b-it_cgm_ctx8_direct,28.593,15.245,22.715,39.486,26.231,71.302,0.679,0.402,0.312,0.352,0.268,0.106

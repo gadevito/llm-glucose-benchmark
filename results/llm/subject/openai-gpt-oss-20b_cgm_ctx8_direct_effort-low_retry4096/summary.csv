@@ -1,0 +1,2 @@
+split,method,rmse_all,rmse_15,rmse_30,rmse_60,mae_60,clarke_A_60,any_f1,onset_sensitivity,onset_ppv,onset_f1,onset_auprc,onset_ppv_at_sens80
+test_llm,openai-gpt-oss-20b_cgm_ctx8_direct_effort-low_retry4096,28.449,11.416,21.276,41.074,27.413,67.913,0.534,0.616,0.178,0.276,0.186,0.149

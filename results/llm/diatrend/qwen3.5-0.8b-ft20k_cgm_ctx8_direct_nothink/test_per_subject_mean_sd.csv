@@ -1,0 +1,2 @@
+,split,rmse_30,mae_30,mape_30,rmse_60,mae_60,mape_60
+qwen3.5-0.8b-ft20k_cgm_ctx8_direct_nothink,test_llm,28.5 ± 4.3,20.6 ± 3.1,12.2 ± 2.2,46.2 ± 8.2,33.7 ± 6.0,19.3 ± 3.2
