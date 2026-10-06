@@ -1,0 +1,2 @@
+,split,rmse_30,mae_30,mape_30,rmse_60,mae_60,mape_60
+qwen-qwen3.8-27b_clinical_ctx8_direct_nothink,test_llm,16.1 ± 3.6,11.2 ± 2.6,7.8 ± 1.9,28.8 ± 6.4,20.2 ± 4.8,13.9 ± 3.3

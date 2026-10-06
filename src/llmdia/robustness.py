@@ -70,6 +70,34 @@ def zero_shot(n_boot: int, seed: int) -> None:
         print(table.round(3).to_string(index=False))
 
 
+CLINICAL = {  # label -> prediction file or run name
+    "Qwen3.8-27B +clinical": "qwen-qwen3.8-27b_clinical_ctx8_direct_nothink",
+    "Ridge +clinical": "baselines/subject/predictions/ridge_clinical_test_llm.parquet",
+    "GBM +clinical": "baselines/subject/predictions/gbm_clinical_test_llm.parquet",
+}
+
+
+def clinical(n_boot: int, seed: int) -> None:
+    """Clinical summary in the prompt for Qwen3.8-27B, and the same record as features for Ridge and GBM."""
+    test = protocol_sets(load_windows(), "subject")["test_llm"]
+    preds = {m: load_pred(METHODS[m], test.index) for m in ("Ridge", "GBM", "Qwen3.8-27B")}
+    preds |= {label: load_pred(path, test.index) for label, path in CLINICAL.items()}
+    y60, onset = test["y_4"].to_numpy(float), test["hypo_onset"].to_numpy(bool)
+    at_risk = ~test["currently_hypo"].to_numpy(bool)
+    subjects = test["subject_id"].to_numpy()
+    groups = [np.flatnonzero(subjects == s) for s in np.unique(subjects)]
+    names = list(preds)
+    st = dict(zip(names, Parallel(n_jobs=-1)(
+        delayed(stats)(preds[m], y60, onset, at_risk, groups, n_boot, seed) for m in names)))
+    pairs = [("Qwen3.8-27B +clinical", "Qwen3.8-27B"), ("Ridge +clinical", "Ridge"), ("GBM +clinical", "GBM"),
+             ("Qwen3.8-27B +clinical", "GBM +clinical")]
+    table = paired_table(st, pairs, n_boot)
+    table.round(4).to_csv(RESULTS / "robustness" / "clinical_paired.csv", index=False)
+    with pd.option_context("display.width", 250, "display.max_columns", 30):
+        print(f"=== Clinical summary ({n_boot} subject-bootstrap draws), Holm ===")
+        print(table.round(3).to_string(index=False))
+
+
 THINKING = "qwen-qwen3.8-27b_cgm_ctx8_direct_sub500"
 
 
@@ -185,6 +213,8 @@ def main(n_boot: int = 10_000, seed: int = 0) -> None:
     reasoning(n_boot, seed)
     print()
     finetune(n_boot, seed)
+    print()
+    clinical(n_boot, seed)
 
 
 if __name__ == "__main__":

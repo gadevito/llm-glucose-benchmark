@@ -1,0 +1,9 @@
+endpoint,method,reference,method_value,reference_value,diff,ci_low,ci_high,p,p_holm,verdict
+rmse_60,Qwen3.8-27B +clinical,Qwen3.8-27B,28.6757,28.3885,0.2872,-0.1301,0.7893,0.193,0.5789,n.s.
+rmse_60,Ridge +clinical,Ridge,25.5423,25.5877,-0.0454,-0.2867,0.1736,0.6899,0.6899,n.s.
+rmse_60,GBM +clinical,GBM,25.2258,24.8328,0.393,-0.2069,1.0954,0.2174,0.5789,n.s.
+rmse_60,Qwen3.8-27B +clinical,GBM +clinical,28.6757,25.2258,3.4499,2.1649,4.8277,0.0002,0.0008,worse
+onset_auprc,Qwen3.8-27B +clinical,Qwen3.8-27B,0.3318,0.3634,-0.0316,-0.0672,-0.0003,0.0476,0.1428,n.s.
+onset_auprc,Ridge +clinical,Ridge,0.4379,0.4444,-0.0065,-0.0189,0.0111,0.6027,0.8331,n.s.
+onset_auprc,GBM +clinical,GBM,0.4078,0.4035,0.0043,-0.0071,0.0215,0.4166,0.8331,n.s.
+onset_auprc,Qwen3.8-27B +clinical,GBM +clinical,0.3318,0.4078,-0.076,-0.1536,-0.013,0.0102,0.0408,worse
