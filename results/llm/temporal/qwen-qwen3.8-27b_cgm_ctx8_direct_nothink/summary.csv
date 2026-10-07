@@ -1,0 +1,2 @@
+split,method,rmse_all,rmse_15,rmse_30,rmse_60,mae_60,clarke_A_60,any_f1,onset_sensitivity,onset_ppv,onset_f1,onset_auprc,onset_ppv_at_sens80
+test_llm,qwen-qwen3.8-27b_cgm_ctx8_direct_nothink,18.805,7.051,14.708,26.503,17.716,79.6,0.775,0.218,0.509,0.305,0.308,0.122

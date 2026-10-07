@@ -123,7 +123,10 @@ FULL_TEST = {  # methods with predictions on every test window (decisions every 
     "GRU": "neural/subject/predictions/gru_test.parquet",
 }
 HOURLY = ["Persistence", "Damped trend", "Ridge", "GBM", "k-NN (k=50)", "TimesFM 2.5", "Qwen3.8-27B", "GPT-6-astra",
-          "gpt-oss-120b", "Qwen3.5-0.8B", "Qwen3.5-0.8B FT 5k", "Qwen3.5-0.8B FT 20k", "Qwen3.5-2B FT 5k"]
+          "gpt-oss-120b", "Qwen3.5-0.8B", "Qwen3.5-0.8B FT 5k", "Qwen3.5-0.8B FT 20k", "Qwen3.5-2B FT 5k",
+          # every zero-shot LLM and foundation model, so that the main table is complete
+          "Qwen3.5-2B", "Qwen3.5-4B", "Qwen3.5-9B", "Gemma 4 E2B", "Gemma 4 E4B", "Granite 4.2 3B", "Olmo-3 7B",
+          "gpt-oss-20b", "Chronos-Bolt", "Chronos-2", "TimesFM 2.5 (2 h)"]
 
 
 def main(n_boot: int = 2000) -> None:
@@ -134,7 +137,8 @@ def main(n_boot: int = 2000) -> None:
     cgm = pd.read_parquet(PROCESSED / "cgm.parquet")
     events = onsets(cgm, sets["test"]["recording_id"].unique())
     rows = []
-    hourly = dict(METHODS) | {"GRU": "neural/subject/predictions/gru_test_llm.parquet"}
+    hourly = dict(METHODS) | {"GRU": "neural/subject/predictions/gru_test_llm.parquet",
+                              "TimesFM 2.5 (2 h)": "foundation/subject/predictions/timesfm25_ctx8_test_llm.parquet"}
     for m in HOURLY + ["GRU"]:
         if m == "GRU" and not (RESULTS / hourly[m]).exists():
             continue
