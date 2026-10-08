@@ -27,8 +27,11 @@ from llmdia.windows import HYPO_L1
 HORIZON = np.timedelta64(60, "m")
 
 
-def onsets(cgm: pd.DataFrame, recordings) -> pd.DataFrame:
-    """(recording_id, onset, end) for each hypoglycaemia event, from consecutive readings."""
+def onsets(cgm: pd.DataFrame, recordings, min_readings: int = 1) -> pd.DataFrame:
+    """(recording_id, onset, end) for each hypoglycaemia event, from consecutive readings.
+
+    ``min_readings`` = 2 keeps only episodes with at least two consecutive readings < 70 (at least 15 min
+    observed below the threshold), a stricter reading of the consensus definition."""
     rows = []
     for rec, g in cgm[cgm["recording_id"].isin(recordings)].groupby("recording_id"):
         g = g.dropna(subset=["cgm"]).sort_values("timestamp")
@@ -37,6 +40,8 @@ def onsets(cgm: pd.DataFrame, recordings) -> pd.DataFrame:
             j = i
             while j + 1 < len(low) and low[j + 1]:
                 j += 1
+            if j - i + 1 < min_readings:
+                continue
             end = t[j + 1] if j + 1 < len(t) else t[j]
             rows.append((rec, t[i], end))
     return pd.DataFrame(rows, columns=["recording_id", "onset", "end"])

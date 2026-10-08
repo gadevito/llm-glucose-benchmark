@@ -1,0 +1,9 @@
+endpoint,method,reference,method_value,reference_value,diff,ci_low,ci_high,p,p_holm,verdict,windows,n
+rmse_60,Qwen3.8-27B 24 h,Qwen3.8-27B,26.6678,28.3885,-1.7207,-2.3086,-1.132,0.0002,0.0008,better,all windows,6551
+rmse_60,Qwen3.8-27B 24 h,TimesFM 2.5 24 h,26.6678,26.7104,-0.0425,-0.4253,0.4205,0.8693,0.8693,n.s.,all windows,6551
+rmse_60,Qwen3.8-27B 24 h,Ridge 24 h,26.6678,23.932,2.7358,2.1348,3.4566,0.0002,0.0008,worse,all windows,6551
+rmse_60,Qwen3.8-27B 24 h,GBM 24 h,26.6678,23.005,3.6628,2.7809,4.7378,0.0002,0.0008,worse,all windows,6551
+rmse_60,Qwen3.8-27B 24 h,Qwen3.8-27B,25.9614,27.7396,-1.7781,-2.3977,-1.1515,0.0002,0.0008,better,full 24 h only,5957
+rmse_60,Qwen3.8-27B 24 h,TimesFM 2.5 24 h,25.9614,25.6653,0.2961,0.0301,0.67,0.0264,0.0264,worse,full 24 h only,5957
+rmse_60,Qwen3.8-27B 24 h,Ridge 24 h,25.9614,23.135,2.8265,2.1706,3.6122,0.0002,0.0008,worse,full 24 h only,5957
+rmse_60,Qwen3.8-27B 24 h,GBM 24 h,25.9614,22.4581,3.5034,2.6306,4.5553,0.0002,0.0008,worse,full 24 h only,5957

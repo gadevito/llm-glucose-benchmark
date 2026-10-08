@@ -40,6 +40,8 @@ PAIRS = [(m, "Persistence") for m in ("Damped trend", "Ridge", "GBM", "k-NN (k=5
                                       "Chronos-2 (24 h)", "Qwen3.5-0.8B FT 20k", "Qwen3.5-0.8B FT 20k +bias corr.",
                                       "Qwen3.8-27B", "Ridge (DiaTrend)", "GBM (DiaTrend)", "GRU (DiaTrend)")] \
     + [("Qwen3.8-27B", "GBM"), ("Qwen3.8-27B", "TimesFM 2.5 (24 h)"), ("Qwen3.5-0.8B FT 20k +bias corr.", "GBM"),
+       ("Qwen3.8-27B", "Ridge"), ("Qwen3.8-27B", "k-NN (k=50)"), ("Qwen3.8-27B", "GRU"),
+       ("Qwen3.5-0.8B FT 20k +bias corr.", "Ridge"),
        ("GBM", "GBM (DiaTrend)"), ("Ridge", "Ridge (DiaTrend)")]
 
 

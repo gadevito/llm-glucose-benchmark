@@ -1,0 +1,13 @@
+model,test,training,train_windows,train_subjects,test_windows,test_subjects,rmse_60
+ridge,full,others,44701,66,5225,23,24.582
+ridge,full,others + own history,60290,89,5225,23,24.6
+ridge,full,others + 23 other subjects,59910,89,5225,23,24.545
+ridge,hourly,others,44701,66,1315,23,25.226
+ridge,hourly,others + own history,60290,89,1315,23,25.245
+ridge,hourly,others + 23 other subjects,59910,89,1315,23,25.176
+gbm,full,others,44701,66,5225,23,24.541
+gbm,full,others + own history,60290,89,5225,23,23.975
+gbm,full,others + 23 other subjects,59910,89,5225,23,24.217
+gbm,hourly,others,44701,66,1315,23,25.469
+gbm,hourly,others + own history,60290,89,1315,23,24.799
+gbm,hourly,others + 23 other subjects,59910,89,1315,23,25.114

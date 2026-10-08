@@ -6,8 +6,11 @@
 4. Clarke zone A at 30 and 60 min.
 5. Shape of the fine-tuned models' bias: by horizon and by glucose level (is a constant shift adequate?).
 6. Percentile vs BCa intervals for the main paired differences (23 subject clusters).
+7. 24 h history: the 24 h inputs never cross a gap, so some windows get less than 24 h. The 24 h
+   comparisons are repeated on the windows whose contiguous history covers the full 24 h.
 
     uv run python -m llmdia.checks
+    uv run python -m llmdia.checks history   # check 7 only
 """
 
 from __future__ import annotations
@@ -17,8 +20,9 @@ import json
 import numpy as np
 import pandas as pd
 
-from llmdia.compare import LLM, METHODS, RESULTS, load_pred
-from llmdia.experiment import load_windows, protocol_sets
+from llmdia.compare import LLM, METHODS, RESULTS, load_pred, paired_table, stats
+from llmdia.experiment import PROCESSED, load_windows, protocol_sets
+from llmdia.foundation import history
 from llmdia.metrics import clarke_zones
 
 FULL = {"Persistence": "baselines/subject/predictions/persistence_test.parquet",
@@ -125,5 +129,36 @@ def main() -> None:
             print(f"=== {title} ===\n{t.to_string(index=False)}\n")
 
 
+HISTORY = {"Qwen3.8-27B": METHODS["Qwen3.8-27B"], "Qwen3.8-27B 24 h": "qwen-qwen3.8-27b_cgm_ctx96_direct_nothink",
+           "TimesFM 2.5 24 h": METHODS["TimesFM 2.5"], "Persistence": METHODS["Persistence"],
+           "Ridge 24 h": "baselines_24h/subject/predictions/ridge_24h_test_llm.parquet",
+           "GBM 24 h": "baselines_24h/subject/predictions/gbm_24h_test_llm.parquet"}
+HISTORY_PAIRS = [("Qwen3.8-27B 24 h", "Qwen3.8-27B"), ("Qwen3.8-27B 24 h", "TimesFM 2.5 24 h"),
+                 ("Qwen3.8-27B 24 h", "Ridge 24 h"), ("Qwen3.8-27B 24 h", "GBM 24 h")]
+
+
+def history_check(n_boot: int = 10_000, seed: int = 0) -> None:
+    sub = protocol_sets(load_windows(), "subject")["test_llm"]
+    length = np.array([len(h) for h in history(pd.read_parquet(PROCESSED / "cgm.parquet"), sub, 96)])
+    tables = []
+    for label, keep in (("all windows", np.ones(len(sub), bool)), ("full 24 h only", length == 96)):
+        w = sub[keep]
+        subjects = w["subject_id"].to_numpy()
+        groups = [np.flatnonzero(subjects == s) for s in np.unique(subjects)]
+        y60, onset, at_risk = w["y_4"].to_numpy(float), w["hypo_onset"].to_numpy(bool), ~w["currently_hypo"].to_numpy(bool)
+        st = {m: stats(load_pred(path, w.index), y60, onset, at_risk, groups, n_boot, seed) for m, path in HISTORY.items()}
+        t = paired_table(st, HISTORY_PAIRS, n_boot)
+        tables.append(t[t["endpoint"] == "rmse_60"].assign(windows=label, n=len(w)))
+    table = pd.concat(tables, ignore_index=True)
+    out = RESULTS / "checks"
+    out.mkdir(exist_ok=True)
+    table.round(4).to_csv(out / "history.csv", index=False)
+    print(f"history length (readings): full 24 h {np.mean(length == 96):.1%}, < 12 h {np.mean(length < 48):.1%}, "
+          f"min {length.min()}")
+    with pd.option_context("display.width", 250, "display.max_columns", 30):
+        print(table.round(3).to_string(index=False))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    history_check() if sys.argv[1:] == ["history"] else main()
