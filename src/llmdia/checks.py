@@ -14,7 +14,11 @@
 
     uv run python -m llmdia.checks
     uv run python -m llmdia.checks history   # check 7 only
+9. Diabetes type: RMSE at 60 min of the main methods separately for the T1DM and T2DM test subjects
+   (descriptive; the T1DM test group has two subjects).
+
     uv run python -m llmdia.checks gbm       # check 8 only
+    uv run python -m llmdia.checks type      # check 9 only
 """
 
 from __future__ import annotations
@@ -188,6 +192,28 @@ def gbm_check(n_boot: int = 10_000, seed: int = 0) -> None:
     print(table.round(3).to_string(index=False))
 
 
+TYPE_METHODS = ["Persistence", "Ridge", "GBM", "GRU", "TimesFM 2.5", "Qwen3.8-27B", "GPT-6-astra",
+                "Qwen3.5-0.8B FT 20k"]
+
+
+def type_check() -> None:
+    sub = protocol_sets(load_windows(), "subject")["test_llm"]
+    clinical = pd.read_parquet(PROCESSED / "clinical.parquet").groupby("subject_id")["diabetes_type"].first()
+    kind = sub["subject_id"].map(clinical).to_numpy()
+    paths = dict(METHODS) | {"GRU": "neural/subject/predictions/gru_test_llm.parquet"}
+    rows = []
+    for m in TYPE_METHODS:
+        err = load_pred(paths[m], sub.index)[:, -1] - sub["y_4"].to_numpy(float)
+        for k in np.unique(kind):
+            mask = kind == k
+            rows.append({"method": m, "diabetes_type": k, "subjects": sub.loc[mask, "subject_id"].nunique(),
+                         "windows": int(mask.sum()), "rmse_60": float(np.sqrt(np.mean(err[mask] ** 2)))})
+    table = pd.DataFrame(rows)
+    table.round(3).to_csv(RESULTS / "checks" / "diabetes_type.csv", index=False)
+    print(table.pivot(index="method", columns="diabetes_type", values="rmse_60").loc[TYPE_METHODS].round(1))
+    print(table.drop_duplicates("diabetes_type")[["diabetes_type", "subjects", "windows"]].to_string(index=False))
+
+
 if __name__ == "__main__":
     import sys
-    {"history": history_check, "gbm": gbm_check}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()
+    {"history": history_check, "gbm": gbm_check, "type": type_check}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()

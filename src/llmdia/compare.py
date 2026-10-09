@@ -1,9 +1,9 @@
 """Paired comparisons between methods on the LLM test set, with multiple-comparison correction.
 
 All methods are scored on the same bootstrap replicates (subjects resampled with replacement,
-the same draws for every method), so each difference is paired. Two endpoints, fixed in
-advance: RMSE at 60 min (primary) and AUPRC for hypoglycaemia onset (secondary). The
-comparisons form one pre-specified family per endpoint; p-values are two-sided bootstrap
+the same draws for every method), so each difference is paired. Two endpoints:
+RMSE at 60 min (primary) and AUPRC for hypoglycaemia onset (secondary). The
+comparisons form one family per endpoint; p-values are two-sided bootstrap
 p-values, adjusted with Holm's step-down procedure within each family.
 
     uv run python -m llmdia.compare
@@ -61,7 +61,7 @@ ZERO_SHOT = ["Qwen3.5-0.8B", "Qwen3.5-2B", "Qwen3.5-4B", "Qwen3.5-9B", "Qwen3.8-
              "Gemma 4 E4B", "Granite 4.2 3B", "Olmo-3 7B", "gpt-oss-20b", "gpt-oss-120b", "GPT-6-astra"]
 FINE_TUNED = ["Qwen3.5-0.8B FT 5k", "Qwen3.5-0.8B FT 20k", "Qwen3.5-2B FT 5k"]
 
-# Pre-specified family: (method, reference). Difference = method - reference.
+# Main family of comparisons: (method, reference). Difference = method - reference.
 COMPARISONS = (
     # RQ1: does any LLM, zero-shot or fine-tuned, beat the trivial forecast?
     [(m, "Persistence") for m in ZERO_SHOT + FINE_TUNED]

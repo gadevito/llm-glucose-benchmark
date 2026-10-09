@@ -3,6 +3,9 @@
 
 llms:
   serving: vLLM 0.28.0 on NVIDIA DGX Spark (GB10, 128 GB unified memory), greedy decoding, 32 concurrent requests
+  # Served in the precision of the released weights (config.json of each snapshot), no further quantisation:
+  # bfloat16 for every model except gpt-oss, whose expert layers are released in MXFP4.
+  precision: {default: bfloat16, openai/gpt-oss-20b: MXFP4 experts, openai/gpt-oss-120b: MXFP4 experts}
   models:
     - {id: Qwen/Qwen3.5-0.8B, revision: 2fc06364715b967f1860aea9cf38778875588b17}
     - {id: Qwen/Qwen3.5-2B, revision: 15852e8c16360a2fea060d615a32b45270f8a8fc}
@@ -17,7 +20,7 @@ llms:
     - {id: openai/gpt-oss-120b, revision: b5c939de8f754692c1647ca79fbf85e8c1e70f8a}
 
 frontier:
-  - {id: gpt-6-astra, access: OpenAI Batch API, reasoning_effort: low}
+  - {id: gpt-6-astra, access: OpenAI Batch API, reasoning_effort: low}  # queried under this name; no snapshot id recorded
 
 fine_tuned:
   # LoRA adapters merged into these base models (spark/train_lora.py; hyperparameters in spark/README.md)
