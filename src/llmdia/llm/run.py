@@ -33,6 +33,7 @@ from llmdia.experiment import (
 from llmdia.foundation import history
 from llmdia.llm.client import ChatClient, ResponseCache, run_prompts
 from llmdia.llm.prompts import ANSWERS, VARIANTS, build_prompt, parse_forecast
+from llmdia.windows import systematic_subsample
 
 LLM_RESULTS = PROJECT_ROOT / "results" / "llm"
 
@@ -106,7 +107,10 @@ def main() -> None:
             raise SystemExit("DiaTrend: cgm prompt only (no clinical summary, no few-shot)")
         args.protocol = "external"
     windows = load_windows(data_dir / "windows_L8_H4.parquet")
-    w = protocol_sets(windows, args.protocol)[args.split]
+    sets = protocol_sets(windows, args.protocol)
+    if args.split == "train_llm":  # hourly sample of the training subjects, for alternative subject splits
+        sets["train_llm"] = systematic_subsample(sets["train"], every=4)
+    w = sets[args.split]
     if args.limit:
         w = w.sample(args.limit, random_state=0).sort_index()
     if args.subset:  # prefixes of one fixed permutation: a smaller subset is inside every larger one

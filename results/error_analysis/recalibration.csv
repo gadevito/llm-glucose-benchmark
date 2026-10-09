@@ -1,0 +1,19 @@
+endpoint,method,reference,method_value,reference_value,diff,ci_low,ci_high,p,p_holm,verdict
+rmse_60,Persistence recal.,Persistence,30.8465,30.8466,-0.0001,-0.0003,-0.0,0.0236,0.118,n.s.
+rmse_60,Ridge recal.,Ridge,25.6595,25.5877,0.0718,-0.0528,0.1695,0.2594,1.0,n.s.
+rmse_60,GBM recal.,GBM,24.8601,24.8328,0.0274,-0.0769,0.1118,0.5899,1.0,n.s.
+rmse_60,GRU recal.,GRU,24.3411,24.3066,0.0345,-0.0708,0.1168,0.4972,1.0,n.s.
+rmse_60,Qwen3.8-27B recal.,Qwen3.8-27B,28.0791,28.3885,-0.3094,-0.4805,-0.1403,0.0008,0.0056,better
+rmse_60,Qwen3.5-0.8B FT 5k recal.,Qwen3.5-0.8B FT 5k,26.8541,27.8574,-1.0033,-1.358,-0.5676,0.0002,0.0036,better
+rmse_60,Qwen3.5-0.8B FT 20k recal.,Qwen3.5-0.8B FT 20k,25.7671,27.0584,-1.2913,-1.6973,-0.7855,0.0002,0.0036,better
+rmse_60,Qwen3.5-2B FT 5k recal.,Qwen3.5-2B FT 5k,26.6056,27.7379,-1.1324,-1.5504,-0.6026,0.0002,0.0036,better
+rmse_60,Qwen3.8-27B,Ridge,28.3885,25.5877,2.8008,1.9323,3.7472,0.0002,0.0036,worse
+rmse_60,Qwen3.5-0.8B FT 5k,Ridge,27.8574,25.5877,2.2697,1.3724,3.0542,0.0002,0.0036,worse
+rmse_60,Qwen3.5-0.8B FT 20k,Ridge,27.0584,25.5877,1.4707,0.6605,2.1178,0.0012,0.0072,worse
+rmse_60,Qwen3.5-2B FT 5k,Ridge,27.7379,25.5877,2.1502,1.3246,2.853,0.0002,0.0036,worse
+rmse_60,Qwen3.8-27B recal.,Ridge recal.,28.0791,25.6595,2.4196,1.5418,3.3123,0.0002,0.0036,worse
+rmse_60,Qwen3.5-0.8B FT 5k recal.,Ridge recal.,26.8541,25.6595,1.1947,0.7187,1.6743,0.0002,0.0036,worse
+rmse_60,Qwen3.5-0.8B FT 20k recal.,Ridge recal.,25.7671,25.6595,0.1076,-0.2231,0.4072,0.5425,1.0,n.s.
+rmse_60,Qwen3.5-2B FT 5k recal.,Ridge recal.,26.6056,25.6595,0.9461,0.5508,1.3527,0.0002,0.0036,worse
+rmse_60,GBM recal.,Ridge recal.,24.8601,25.6595,-0.7994,-1.2926,-0.4083,0.0002,0.0036,better
+rmse_60,GRU recal.,Ridge recal.,24.3411,25.6595,-1.3184,-1.8244,-0.8604,0.0002,0.0036,better

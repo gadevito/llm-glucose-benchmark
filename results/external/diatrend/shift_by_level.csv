@@ -1,0 +1,61 @@
+method,level,share_pct,bias_60,rmse_60,trend_gain,cohort
+Persistence,180-249,22.027,8.819,33.869,,Shanghai test
+Persistence,70-179,68.906,-3.809,28.232,,Shanghai test
+Persistence,<70,2.992,-17.036,37.467,,Shanghai test
+Persistence,>=250,6.075,22.174,42.086,,Shanghai test
+Persistence,all,100.0,0.156,30.847,0.0,Shanghai test
+Ridge,180-249,22.027,-1.466,26.583,,Shanghai test
+Ridge,70-179,68.906,-0.663,24.552,,Shanghai test
+Ridge,<70,2.992,-4.186,32.805,,Shanghai test
+Ridge,>=250,6.075,-0.981,29.121,,Shanghai test
+Ridge,all,100.0,-0.965,25.588,0.237,Shanghai test
+GBM,180-249,22.027,-2.695,26.164,,Shanghai test
+GBM,70-179,68.906,-0.519,23.672,,Shanghai test
+GBM,<70,2.992,-2.808,31.026,,Shanghai test
+GBM,>=250,6.075,0.465,28.959,,Shanghai test
+GBM,all,100.0,-1.007,24.833,0.246,Shanghai test
+k-NN (k=50),180-249,22.027,-2.147,27.83,,Shanghai test
+k-NN (k=50),70-179,68.906,-1.132,25.742,,Shanghai test
+k-NN (k=50),<70,2.992,-3.252,34.282,,Shanghai test
+k-NN (k=50),>=250,6.075,3.739,31.664,,Shanghai test
+k-NN (k=50),all,100.0,-1.123,26.894,0.183,Shanghai test
+GRU,180-249,22.027,-2.359,25.43,,Shanghai test
+GRU,70-179,68.906,-0.209,23.225,,Shanghai test
+GRU,<70,2.992,-2.084,31.601,,Shanghai test
+GRU,>=250,6.075,0.444,27.757,,Shanghai test
+GRU,all,100.0,-0.699,24.307,0.228,Shanghai test
+Qwen3.8-27B,180-249,22.027,5.515,30.104,,Shanghai test
+Qwen3.8-27B,70-179,68.906,-5.44,26.505,,Shanghai test
+Qwen3.8-27B,<70,2.992,-17.563,38.216,,Shanghai test
+Qwen3.8-27B,>=250,6.075,16.476,35.951,,Shanghai test
+Qwen3.8-27B,all,100.0,-2.058,28.389,0.365,Shanghai test
+Persistence,180-249,27.093,8.038,45.223,,DiaTrend
+Persistence,70-179,53.741,-8.81,42.52,,DiaTrend
+Persistence,<70,1.611,-46.275,67.299,,DiaTrend
+Persistence,>=250,17.556,20.632,56.245,,DiaTrend
+Persistence,all,100.0,0.32,46.411,0.0,DiaTrend
+Ridge,180-249,27.093,-3.249,47.185,,DiaTrend
+Ridge,70-179,53.741,-9.395,44.619,,DiaTrend
+Ridge,<70,1.611,-40.159,66.273,,DiaTrend
+Ridge,>=250,17.556,-5.609,54.403,,DiaTrend
+Ridge,all,100.0,-7.561,47.576,0.212,DiaTrend
+GBM,180-249,27.093,-2.86,43.205,,DiaTrend
+GBM,70-179,53.741,-7.91,40.305,,DiaTrend
+GBM,<70,1.611,-27.651,55.124,,DiaTrend
+GBM,>=250,17.556,1.463,50.447,,DiaTrend
+GBM,all,100.0,-5.215,43.295,0.2,DiaTrend
+k-NN (k=50),180-249,27.093,-5.021,42.244,,DiaTrend
+k-NN (k=50),70-179,53.741,-9.857,40.346,,DiaTrend
+k-NN (k=50),<70,1.611,-31.736,58.849,,DiaTrend
+k-NN (k=50),>=250,17.556,-2.244,50.776,,DiaTrend
+k-NN (k=50),all,100.0,-7.563,43.205,0.156,DiaTrend
+GRU,180-249,27.093,-1.441,45.178,,DiaTrend
+GRU,70-179,53.741,-7.918,41.894,,DiaTrend
+GRU,<70,1.611,-32.081,57.354,,DiaTrend
+GRU,>=250,17.556,3.955,51.932,,DiaTrend
+GRU,all,100.0,-4.468,44.974,0.196,DiaTrend
+Qwen3.8-27B,180-249,27.093,2.661,43.141,,DiaTrend
+Qwen3.8-27B,70-179,53.741,-12.547,41.781,,DiaTrend
+Qwen3.8-27B,<70,1.611,-48.282,68.646,,DiaTrend
+Qwen3.8-27B,>=250,17.556,15.413,53.252,,DiaTrend
+Qwen3.8-27B,all,100.0,-4.094,44.901,0.267,DiaTrend

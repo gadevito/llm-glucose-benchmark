@@ -9,8 +9,12 @@
 7. 24 h history: the 24 h inputs never cross a gap, so some windows get less than 24 h. The 24 h
    comparisons are repeated on the windows whose contiguous history covers the full 24 h.
 
+8. GBM early stopping: the main GBM stops on a random 10% of the training windows, which overlap with
+   their neighbours; here it stops on the validation subjects instead, and both are scored on the test.
+
     uv run python -m llmdia.checks
     uv run python -m llmdia.checks history   # check 7 only
+    uv run python -m llmdia.checks gbm       # check 8 only
 """
 
 from __future__ import annotations
@@ -159,6 +163,31 @@ def history_check(n_boot: int = 10_000, seed: int = 0) -> None:
         print(table.round(3).to_string(index=False))
 
 
+def gbm_check(n_boot: int = 10_000, seed: int = 0) -> None:
+    from sklearn.ensemble import HistGradientBoostingRegressor
+
+    from llmdia.baselines import _features, _x, _y
+
+    sets = protocol_sets(load_windows(), "subject")
+    train, val, sub = sets["train"], sets["val"], sets["test_llm"]
+    f_train, f_val, f_test = (_features(w, None) for w in (train, val, sub))
+    d_train, d_val = _y(train) - _x(train)[:, -1:], _y(val) - _x(val)[:, -1:]
+    pred, iters = np.empty((len(sub), d_train.shape[1])), []
+    for h in range(d_train.shape[1]):
+        m = HistGradientBoostingRegressor(max_iter=500, learning_rate=0.05, max_leaf_nodes=31, early_stopping=True,
+                                          random_state=0).fit(f_train, d_train[:, h], X_val=f_val, y_val=d_val[:, h])
+        pred[:, h] = _x(sub)[:, -1] + m.predict(f_test)
+        iters.append(m.n_iter_)
+    subjects = sub["subject_id"].to_numpy()
+    groups = [np.flatnonzero(subjects == s) for s in np.unique(subjects)]
+    y60, onset, at_risk = sub["y_4"].to_numpy(float), sub["hypo_onset"].to_numpy(bool), ~sub["currently_hypo"].to_numpy(bool)
+    st = {"GBM, validation subjects": stats(pred, y60, onset, at_risk, groups, n_boot, seed),
+          "GBM": stats(load_pred(METHODS["GBM"], sub.index), y60, onset, at_risk, groups, n_boot, seed)}
+    table = paired_table(st, [("GBM, validation subjects", "GBM")], n_boot).assign(iterations=str(iters))
+    table.round(4).to_csv(RESULTS / "checks" / "gbm_early_stopping.csv", index=False)
+    print(table.round(3).to_string(index=False))
+
+
 if __name__ == "__main__":
     import sys
-    history_check() if sys.argv[1:] == ["history"] else main()
+    {"history": history_check, "gbm": gbm_check}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()

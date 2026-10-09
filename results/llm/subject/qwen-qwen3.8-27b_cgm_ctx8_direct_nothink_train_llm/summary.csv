@@ -1,0 +1,2 @@
+split,method,rmse_all,rmse_15,rmse_30,rmse_60,mae_60,clarke_A_60,any_f1,onset_sensitivity,onset_ppv,onset_f1,onset_auprc,onset_ppv_at_sens80
+train_llm,qwen-qwen3.8-27b_cgm_ctx8_direct_nothink_train_llm,20.049,7.603,15.71,28.225,19.424,77.522,0.743,0.233,0.513,0.321,0.327,0.108

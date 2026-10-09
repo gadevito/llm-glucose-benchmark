@@ -1,0 +1,10 @@
+,Shanghai test,DiaTrend
+subjects,23.0,54.0
+windows,6551.0,10800.0
+mean_glucose,149.965,183.193
+sd_glucose,57.001,72.865
+below_70_pct,2.992,1.611
+above_180_pct,27.614,44.259
+mean_abs_30min_change,12.22,20.445
+sd_60min_change,30.846,46.41
+trend_gain_actual,0.253,0.158
