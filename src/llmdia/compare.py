@@ -26,6 +26,7 @@ LLM = RESULTS / "llm" / "subject"
 METHODS = {
     # Classical baselines, trained on the full training set or on the fine-tuning subsets.
     "Persistence": "baselines/subject/predictions/persistence_test_llm.parquet",
+    "Linear extrapolation": "baselines/subject/predictions/linear_trend_k3_phi1_test_llm.parquet",
     "Damped trend": "baselines/subject/predictions/damped_trend_k3_test_llm.parquet",
     "Ridge": "baselines/subject/predictions/ridge_test_llm.parquet",
     "GBM": "baselines/subject/predictions/gbm_test_llm.parquet",

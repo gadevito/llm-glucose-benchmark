@@ -32,6 +32,8 @@ LLM = "llm/subject/{0}/predictions/{0}_{1}.parquet"
 METHODS = {  # label -> (test_llm predictions, validation predictions)
     "Persistence": ("baselines/subject/predictions/persistence_test_llm.parquet",
                     "baselines/subject/predictions/persistence_val.parquet"),
+    "Linear extrapolation": ("baselines/subject/predictions/linear_trend_k3_phi1_test_llm.parquet",
+                             "baselines/subject/predictions/linear_trend_k3_phi1_val.parquet"),
     "Damped trend": ("baselines/subject/predictions/damped_trend_k3_test_llm.parquet",
                      "baselines/subject/predictions/damped_trend_k3_val.parquet"),
     "Ridge": ("baselines/subject/predictions/ridge_test_llm.parquet", "baselines/subject/predictions/ridge_val.parquet"),
@@ -114,6 +116,9 @@ def refractory_threshold(d: pd.DataFrame, fa_per_day: float = 1.0) -> float:
     return float(grid[lo])
 
 
+TABLE_ONLY = {"Linear extrapolation"}  # reported in the main table, outside the paired family against Ridge
+
+
 def paired(test: pd.DataFrame, val: pd.DataFrame, ev_test: pd.DataFrame, ev_val: pd.DataFrame,
            n_boot: int, seed: int) -> pd.DataFrame:
     """Sensitivity at the validation threshold (with and without refractory period), paired against Ridge."""
@@ -121,7 +126,7 @@ def paired(test: pd.DataFrame, val: pd.DataFrame, ev_test: pd.DataFrame, ev_val:
     for refractory in (False, True):
         per = {}
         for m, (test_path, val_path) in METHODS.items():
-            if not (RESULTS / val_path).exists():
+            if not (RESULTS / val_path).exists() or m in TABLE_ONLY:
                 continue
             dv = decisions(val, load(val_path, val.index), ev_val)
             if refractory:
